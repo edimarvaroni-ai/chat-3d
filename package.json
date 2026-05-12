@@ -1,0 +1,25 @@
+{
+  "name": "ai-landscape-3d-data-chat",
+  "version": "1.0.0",
+  "description": "Assistente AI Landscape para programação 3D e soluções de dados em equipe",
+  "type": "module",
+  "main": "server.js",
+  "scripts": {
+    "dev": "node server.js",
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "@google/genai": "latest",
+    "dotenv": "latest",
+    "express": "latest"
+  },
+  "keywords": [
+    "ai",
+    "3d-programming",
+    "data-engineering",
+    "team-collaboration",
+    "gemini"
+  ],
+  "author": "",
+  "license": "MIT"
+}

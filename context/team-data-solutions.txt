@@ -1,0 +1,318 @@
+DADOS EM EQUIPE - COLABORAÇÃO, PIPELINE E FERRAMENTAS
+
+================================================================================
+1. INTRODUÇÃO A DADOS EM EQUIPE
+================================================================================
+
+Dados em equipe refere-se à gestão, processamento, análise e colaboração
+em torno de dados por múltiplos membros de uma organização. Envolve:
+
+- Fontes de dados diversificadas (bancos, APIs, logs, sensores)
+- Múltiplos perfis: engenheiros, cientistas, analistas, stakeholders
+- Processos: coleta, limpeza, transformação, análise, visualização
+- Cultura data-driven: decisões baseadas em evidências
+
+Desafios principais:
+- Qualidade e consistência dos dados
+- Silos de informação entre departamentos
+- ESCALABILIDADE: volume crescente
+- Segurança e conformidade (LGPD, GDPR)
+- Latência na disponibilização
+- Alinhamento entre áreas técnica e negócio
+
+================================================================================
+2. ARQUITETURA DE DADOS MODERNA
+================================================================================
+
+MODELOS:
+
+1. LAMBDA ARCHITECTURE:
+- Batch layer: processamento em lote ( Hadoop, Spark )
+- Speed layer: processamento em tempo real ( Flink, Kafka Streams )
+- Serving layer: união dos resultados para consulta
+
+2. KAPPA ARCHITECTURE:
+- Foco em stream processing como única fonte de verdade
+- Kafka como log central de eventos
+- Simplicidade vs Lambda
+
+3. DATA MESH:
+- descentralização: domínios donos de seus dados
+- Data as a Product: dados tratados como produto
+- Self-serve data infrastructure: autonomia dos times
+- Federated computational governance: padrões centralizados
+
+4. DATA LAKEHOUSE:
+- Combina flexibilidade do data lake + ACID do data warehouse
+- Delta Lake, Apache Iceberg, Hudi
+- Suporte a batch e streaming
+
+================================================================================
+3. PIPELINE DE DADOS MODERNO
+================================================================================
+
+COLETA/INGESTION:
+- APIs REST/GraphQL
+- Change Data Capture (CDC): Debezium, AWS DMS
+- Logs & eventos: Kafka, Kinesis
+- Web scraping (Scrapy, Puppeteer)
+- IoT/sensores: MQTT, HTTP
+
+ARMAZENAMENTO:
+- Data Lake: S3, ADLS, GCS (formatos Parquet, ORC, Avro)
+- Data Warehouse: Snowflake, BigQuery, Redshift, Databricks
+- Bancos relacionais: PostgreSQL, MySQL
+- NoSQL: MongoDB, Cassandra, DynamoDB
+- Stream storage: Kafka topics, Kinesis streams
+
+PROCESSAMENTO/TRANSFORMAÇÃO:
+- Batch: Spark, Hadoop MapReduce, dbt
+- Streaming: Apache Flink, Spark Streaming, Kafka Streams, Dataflow
+- Orchestration: Airflow, Prefect, Dagster, Azure Data Factory
+
+ANALYTICS/ML:
+- BI: Tableau, Power BI, Looker, Superset
+- Notebooks: Jupyter, Databricks Notebooks, Deepnote
+- ML Platforms: Vertex AI, SageMaker, MLflow
+- Feature Store: Feast, Tecton
+
+================================================================================
+4. FERRAMENTAS ESSENCIAIS PARA EQUIPES DE DADOS
+================================================================================
+
+GESTÃO DE PROJETOS:
+- Jira, Trello, Asana
+- GitHub Projects, GitLab Issues
+- Notion, Confluence
+
+VERSIONAMENTO:
+- Git + GitHub/GitLab/Bitbucket
+- Data versioning: DVC, LakeFS, Delta Lake Time Travel
+- Model versioning: MLflow, Weights & Biases
+
+COLABORAÇÃO:
+- Slack, Microsoft Teams (canais #data-team)
+- Confluence para documentação
+- Miro/Mural para diagramas
+- Google Workspace / Office 365
+
+CODE REVIEW:
+- GitHub PRs, GitLab MRs
+- Pre-commit hooks: black, flake8, isort, ruff
+- Linters: SQLFluff, dbt docs
+- Static analysis: SonarQube
+
+MONITORAMENTO:
+- Data observability: Monte Carlo, Bigeye, Datadog
+- Pipeline monitoring: Airflow UI, Prefect UI
+- Logging: ELK Stack, Splunk, Datadog
+- Alertas: PagerDuty, Opsgenie
+
+================================================================================
+5. GOVERNANÇA E QUALIDADE DE DADOS
+================================================================================
+
+CATÁLOGO DE DADOS:
+- Data Catalog: AWS Glue, Azure Purview, Google Data Catalog
+- Metadata management: Amundsen, DataHub, OpenMetadata
+- Linhagem (lineage): acompanhamento de origem → transformação → destino
+
+QUALIDADE DE DADOS:
+- Great Expectations: testes de quality
+- dbt tests: unique, not_null, relationships, custom
+- Deequ (Amazon): data quality em Spark
+- Soda Core: Quality as Code
+
+SEGURANÇA:
+- RBAC (Role-Based Access Control)
+- column-level security
+- data masking/hashing
+- audit logs
+- conformidade LGPD/GDPR: consentimento, direito ao esquecimento
+
+================================================================================
+6. CULTURA DATA-DRIVEN
+================================================================================
+
+PRINCÍPIOS:
+- Decisões baseadas em dados, não em opinião
+- Experimentação: A/B tests, multivariate testing
+- Curiosidade: fazer as perguntas certas
+- Humildade: dados não contam toda a história
+
+PRÁTICAS:
+- Revisões de métricas semanais
+- OKRs baseados em dados
+- Dashboards acessíveis
+- Documentação de experimentos (hipóteses, resultados)
+- Fail fast, learn fast
+
+================================================================================
+7. PAPEIS NA EQUIPE DE DADOS
+================================================================================
+
+DATA ENGINEER:
+- Foco em pipeline, infraestrutura, confiabilidade
+- Stack: Spark, Airflow, Docker, Kubernetes
+- Modelagem de dados, otimização de queries
+- Garantia de qualidade e performance
+
+DATA SCIENTIST:
+- Foco em análise, modelos preditivos, insights
+- Stack: Python (pandas, scikit-learn, TensorFlow/PyTorch)
+- Estatística, machine learning, deep learning
+- Prototipagem, provas de conceito
+- Comunicação de resultados
+
+DATA ANALYST:
+- Foco em visualização, relatórios, dashboards
+- SQL avançado, BI (Tableau, Power BI)
+- Entendimento de negócio
+- Definição de KPIs e métricas
+
+ML ENGINEER:
+- Foco em produção de modelos ML
+- MLOps: CI/CD para ML
+- Feature stores, model registry
+- Monitoramento de performance de modelos
+
+ANALYTICS ENGINEER:
+- Híbrido DE + Analyst
+- Transformação de dados (dbt)
+- Data modeling dimensional
+- Intake de dados e camadas bronze/silver/gold
+
+================================================================================
+8. CI/CD PARA DADOS (DATAOPS)
+================================================================================
+
+PRINCÍPIOS DEVOPPS APLICADOS A DADOS:
+- Versionamento de tudo (código, configs, dados?)
+- Testes automatizados (unit, integration, quality)
+- Integração contínua: pipeline auto-validado
+- Deploy contínuo: entrega rápida e segura
+- Monitoramento em produção
+- Feedback loops
+
+FERRAMENTAS:
+- dbt Cloud / dbt Core (CI built-in)
+- Prefect Cloud (orchestration + observability)
+- Dagster (data-aware orchestration)
+- Great Expectations no CI
+- Datafold, Soda para quality gates
+
+================================================================================
+9. CLOUD PARA DADOS
+================================================================================
+
+AWS:
+- S3 (data lake)
+- Redshift (data warehouse)
+- Glue (catalog + ETL)
+- Athena (SQL no S3)
+- EMR (Spark/Hadoop)
+- Kinesis (streaming)
+- Lake Formation (governance)
+
+GOOGLE CLOUD:
+- BigQuery (warehouse serverless)
+- Cloud Storage (data lake)
+- Pub/Sub (messaging)
+- Dataflow (Apache Beam)
+- Dataproc (Spark)
+- Vertex AI (ML)
+
+AZURE:
+- Data Lake Storage
+- Synapse Analytics (warehouse + Spark)
+- Data Factory (orchestration)
+- Stream Analytics
+- Databricks (parceira)
+
+MULTICLOUD:
+- Snowflake (agnóstico)
+- Databricks (AWS/Azure/GCP)
+- Fivetran, Airbyte (connectors)
+
+================================================================================
+10. CASOS DE USO COMUNS
+================================================================================
+
+E-COMMERCE:
+- Recomendação de produtos
+- Previsão de demanda/estoque
+- Análise de jornada do cliente
+- Detecção de fraude
+
+FINANÇAS:
+- Scoring de crédito
+- Detecção de anomalias/transações suspeitas
+- Previsão de mercado
+- Risco de crédito
+
+SAÚDE:
+- Diagnóstico assistido por IA
+- Previsão de internações
+- Análise de imagens médicas
+- Monitoramento de pacientes
+
+MANUFATURA:
+- Manutenção preditiva
+- Controle de qualidade
+- Otimização de supply chain
+- Logística
+
+MARKETING:
+- Segmentação de clientes
+- Atribuição de marketing
+- Previsão de churn
+- Personalização de conteúdo
+
+================================================================================
+11. DESAFIOS E FUTURO
+================================================================================
+
+DESAFIOS ATUAIS:
+- Enchentes de dados vs valor extraído
+- skill gap: escassez de talentos
+- Custo de armazenamento e processamento
+- Ruptura de silos organizacionais
+- Qualidade inconsistente
+
+TENDÊNCIAS:
+- Data contracts: schema contracts como código
+- Data products: domínios vendem dados internamente
+- Real-time analytics como padrão
+- Augmented analytics: AI-assisted data prep
+- Low-code/no-code para dados
+- Sustainable data: otimização de custo e energia
+
+================================================================================
+12. STACK TECNOLÓGICA SUGERIDA PARA EQUIPES
+================================================================================
+
+INFRA-ESTRUTURA:
+- Cloud: AWS/GCP/Azure
+- IaC: Terraform/Pulumi
+- Containers: Docker + Kubernetes
+- Observability: Prometheus + Grafana
+
+ENGENHARIA DE DADOS:
+- Orchestration: Prefect/Airflow/Dagster
+- Transformação: dbt
+- Storage: S3 + Delta Lake
+- Warehouse: Snowflake/BigQuery
+- Streaming: Kafka/Flink
+
+CIÊNCIA DE DADOS/ML:
+- Experiment tracking: MLflow/Weights & Biases
+- Feature store: Feast
+- Model deployment: BentoML/canonical
+- Notebooks: JupyterLab/Databricks
+
+BI/ANALYTICS:
+- BI: Tableau/Looker/Power BI
+- Semantic layer: dbt Semantic Layer/DBT metrics
+- Self-service: Metabase/Superset
+
+================================================================================

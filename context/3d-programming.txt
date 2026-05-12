@@ -1,0 +1,270 @@
+3D PROGRAMMING - FUNDAMENTOS E FERRAMENTAS
+
+================================================================================
+1. CONCEITOS BÁSICOS DE COMPUTAÇÃO GRÁFICA 3D
+================================================================================
+
+COORDENADAS 3D:
+- Sistema de coordenadas cartesianas (X, Y, Z)
+- X: largura (horizontal)
+- Y: altura (vertical)
+- Z: profundidade (para dentro/fora da tela)
+
+VETORES:
+- Representam direção e magnitude
+- Usados para posição, rotação, escala
+- Operações: soma, subtração, produto escalar, produto vetorial
+
+MATRIZES DE TRANSFORMAÇÃO:
+- Matrizes 4x4 para transformações 3D
+- Tipos: rotação, translação, escala, perspectiva
+- Ordem das transformações é crucial
+
+================================================================================
+2. PIPELINE GRÁFICO (GRAPHICS PIPELINE)
+================================================================================
+
+ETAPAS:
+1. MODELAGEM: Criação da malha (mesh)
+   - Vértices, arestas, faces
+   - Formatos: OBJ, FBX, GLTF, STL
+
+2. TRANSFORMAÇÃO: Aplicação de matrizes
+   - Model Space → World Space → View Space → Clip Space → Screen Space
+
+3. VERTEX SHADER: Processa cada vértice
+   - Transformação de posição
+   - Passagem de dados para fragment shader
+
+4. RASTERIZAÇÃO: Converte primitivas em fragments/pixels
+   - Determina quais pixels são cobertos por cada triângulo
+
+5. FRAGMENT SHADER: Calcula cor de cada pixel
+   - Iluminação, texturas, sombras
+   - Saída: cor final do pixel
+
+6. TESTE DE PROFUNDIDADE E BLENDING
+   - Z-buffer para oclusão
+   - Alpha blending para transparências
+
+================================================================================
+3. PRINCIPAIS BIBLIOTECAS E FRAMEWORKS
+================================================================================
+
+WEBGL / THREE.JS (JavaScript/Web):
+- Three.js: Biblioteca mais popular para WebGL
+  - Cena, Câmera, Renderizador
+  - Geometrias: BoxGeometry, SphereGeometry, PlaneGeometry
+  - Materiais: MeshBasicMaterial, MeshStandardMaterial, MeshPhongMaterial
+  - Iluminação: AmbientLight, DirectionalLight, PointLight, SpotLight
+  - Controles: OrbitControls, FirstPersonControls
+  - Carregadores: GLTFLoader, OBJLoader, TextureLoader
+
+EXEMPLO THREE.JS BÁSICO:
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(75, width/height, 0.1, 1000);
+const renderer = new THREE.WebGLRenderer();
+const geometry = new THREE.BoxGeometry(1, 1, 1);
+const material = new THREE.MeshBasicMaterial({ color: 0x00ff00 });
+const cube = new THREE.Mesh(geometry, material);
+scene.add(cube);
+renderer.render(scene, camera);
+
+UNITY (C#):
+- Engine completa para jogos e visualizações 3D
+- Componentes: GameObject, Transform, MeshRenderer, Collider
+- Scripts em C# com MonoBehaviour
+- PhysX para física
+- Sistema de GUI: Canvas, UI Elements
+- Pipeline Render: Built-in, URP, HDRP
+
+UNREAL ENGINE (C++/Blueprints):
+- Foco em qualidade gráfica
+- Blueprints: sistema visual de scripting
+- C++ para otimizações avançadas
+- Nanite: geometria virtualizada
+- Lumen: iluminação global dinâmica
+
+BLENDER (Python):
+- Modelagem 3D, animação, simulação
+- Scripting via Python API
+- Cycles (path tracing) e Eevee (real-time)
+- Add-ons personalizados
+
+OPENGL (C/C++):
+- API de baixo nível
+- Shaders GLSL
+- Buffers (VBO, VAO, EBO)
+- Controle manual de pipeline
+
+DIRECTX (C++):
+- API da Microsoft
+- HLSL para shaders
+- Suporte a DirectX Raytracing (DXR)
+- Integração com Windows
+
+VULKAN (C++):
+- API de baixo nível
+- Controle explícito de GPU
+- Complexidade alta, performance máxima
+- SPIR-V para shaders
+
+METAL (Swift/Objective-C):
+- API da Apple
+- Otimizada para hardware Apple
+- Shaders em Metal Shading Language
+
+================================================================================
+4. TÉCNICAS AVANÇADAS
+================================================================================
+
+ILUMINAÇÃO:
+- Phong shading: iluminação por vértice
+- Blinn-Phong: variação mais eficiente
+- PBR (Physically Based Rendering):
+  * Albedo, normal, roughness, metallic maps
+  * Modelo de iluminação microfacet
+  * Texturas: diffuse (albedo), normal, roughness, metallic, AO, emissive
+
+SOMBRAS:
+- Shadow maps: render de profundidade da luz
+- Cascaded shadow maps (CSM) para grandes áreas
+- Variance shadow maps (VSM)
+- Ray tracing shadows (runtime)
+
+PÓS-PROCESSAMENTO:
+- Bloom: brilho de áreas claras
+- SSAO: Ambient Occlusion aproximado
+- Motion blur: desfoque de movimento
+- Depth of field: desfoque de profundidade
+- Tone mapping: conversão HDR → SDR
+
+OTIMIZAÇÃO:
+- LOD (Level of Detail): múltiplas versões da malha
+- Frustum culling: descarta objetos fora da câmera
+- Occlusion culling: descarta objetos oclusos
+- Instancing: desenho múltiplas vezes com um draw call
+- Batching: combina múltiplos objetos
+
+PARTÍCULAS E FÍSICA:
+- Sistemas de partículas: fogo, fumaça, explosões
+- Simulação física: rigid bodies, colliders, joints
+- Cloth simulação: tecidos, cabelos
+- Fluidos: SPH (Smoothed Particle Hydrodynamics)
+
+================================================================================
+5. FORMATOS DE ARQUIVO 3D
+================================================================================
+
+OBJ: Simples, amplamente suportado
+FBX: Rico em features, proprietário (Autodesk)
+GLTF/GLB: Moderno, JSON + binários, "JPEG dos 3D"
+STL: Impressão 3D
+USD: Pixar, complexo, pipelines profissionais
+COLLADA: XML, intercâmbio 3D
+
+================================================================================
+6. FERRAMENTAS DE PRODUÇÃO 3D
+================================================================================
+
+MODELAGEM:
+- Blender (gratuito)
+- Maya (Autodesk, indústria)
+- 3ds Max (Autodesk, arquitetura)
+- ZBrush (escultura digital)
+- Substance 3D Modeler (Adobe)
+
+TEXTURIZAÇÃO:
+- Substance 3D Painter
+- Quixel Mixer
+- ArmorPaint
+- Photoshop/GIMP para básico
+
+ANIMAÇÃO:
+- Spine (2D + some 3D)
+- Cascadeur (motion capture)
+- blender Grease Pencil (2D no 3D)
+
+================================================================================
+7. WORKFLOW DE PRODUÇÃO 3D PARA JOGOS/VISUALIZAÇÕES
+================================================================================
+
+1. Concept art: desenhos de referência
+2. Modelagem: criação da malha de alta resolução
+3. Retopologia: otimização da malha para tempo real
+4. UV unwrapping: mapeamento 2D para texturas
+5. Texturização: criação de texturas (diffuse, normal, roughness, metallic)
+6. Rigging: criação de esqueleto (bones) para animação
+7. Skinning: associação da malha aos bones
+8. Animação: keyframes, motion capture
+9. Importação na engine: ajuste de materiais e shaders
+10. Otimização: LODs, oclusão, simplified colliders
+11. Integração no jogo/cena: posicionamento, scripting
+
+================================================================================
+8. PROGRAMAÇÃO DE SHADERS
+================================================================================
+
+GLSL (OpenGL Shading Language):
+- Vertex Shader: processa vértices
+  attribute vec3 position;
+  uniform mat4 modelViewProjection;
+  void main() { gl_Position = modelViewProjection * vec4(position, 1.0); }
+
+- Fragment Shader: processa pixels
+  precision mediump float;
+  uniform vec4 color;
+  void main() { gl_FragColor = color; }
+
+HLSL (DirectX):
+- Similar ao GLSL mas com sintaxe DirectX
+- Usa semanticos: SV_POSITION, SV_TARGET
+
+SHADER GRAPH (Node-based):
+- Unity Shader Graph
+- Unreal Material Editor
+- Blender Shader Editor
+- Three.js NodeMaterial (via examples)
+
+================================================================================
+9. FERRAMENTAS DE DEBUG 3D
+================================================================================
+
+RenderDoc: Captura e análise de frames
+Nsight Graphics: NVIDIA, profiling profundo
+PIX: Microsoft, DirectX
+RenderDoc: open source, multiplataforma
+Three.js Inspector: extensão Chrome para Three.js
+Unity Frame Debugger: dentro do editor
+Chrome DevTools: WebGL debug
+
+================================================================================
+10. TENDÊNCIAS E FUTURO
+================================================================================
+
+RAY TRACING EM TEMPO REAL:
+- RTX da NVIDIA (hardware dedicado)
+- DXR (DirectX Raytracing)
+- Vulkan Ray Tracing
+- Unreal Engine: Lumen (software) + RTX (hardware)
+- Unity: High Definition Render Pipeline (HDRP) + Ray Tracing
+
+NEURAL RENDERING:
+- DLSS (Deep Learning Super Sampling) - NVIDIA
+- XeSS - Intel
+- FSR 2/3 - AMD (open source)
+- Neural texture compression
+- NeRFs (Neural Radiance Fields)
+
+METAVERSO E WEB3D:
+- WebXR: VR/AR no navegador
+- glTF 2.0 + KTX2 + Draco + Basis Universal
+- Three.js, Babylon.js, PlayCanvas
+- Decentraland, The Sandbox (blockchain)
+
+GEOMETRY PROCESSING:
+- Compute shaders para simulações
+- GPGPU para processamento massivo
+- AI-augmented content creation
+
+================================================================================
